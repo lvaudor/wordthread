@@ -1,0 +1,104 @@
+---
+title: "wordthread"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{wordthread}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(wordthread)
+```
+
+# Overview
+
+The wordthread package helps you:
+
+- detect keywords in text using regular expressions,
+- compute occurrences and co-occurrences of these keywords,
+- build and visualize a co-occurrence network graph.
+
+This is useful for text mining, discourse analysis, or exploratory keyword mapping.
+
+# Example workflow
+
+## Data
+
+We start with a small dataset, defined as part of the package:
+
+```{r}
+data(wot_riches)
+df=wot_riches
+```
+
+And a set of keywords as regular expressions (for instance, "diamond(s)?" means we're looking for "diamond" or "diamonds").
+
+```{r}
+keywords <- c("diamond(s)?","gold","pearl(s)?")
+```
+
+## Detect keywords
+
+`wot_keywords()` detects which keywords appear in the texts:
+
+```{r}
+kw <- wot_keywords(df, keywords_regex = keywords)
+kw
+
+```
+
+## Compute keyword occurrences
+
+```{r}
+oc <- wot_oc(kw)
+oc
+```
+
+n = total number of times the keyword appears
+
+n_times_alone = number of texts where the keyword appears alone
+
+## Compute keywords co-occurrences
+
+```{r}
+cooc <- wot_cooc(kw)
+cooc
+
+```
+
+## Build the graph and plot it
+
+```{r}
+g <- wot_graph(oc, cooc)
+wot_plot_graph(g)
+```
+
+This produces a network visualization where:
+
+- blue circle = total keyword frequency (larger = more frequent),
+- red circle = number of times the keyword appeared alone,
+- links = co-occurrence frequency.
+
+## Highlight keywords in text
+
+
+
+```{r}
+wot_highlight_keywords(wot_riches, "txt1",keywords)
+```
+
+For displaying in an html document, add `html=TRUE` :
+
+```{r}
+highlights_html=wot_highlight_keywords(wot_riches, "txt1",keywords, html=TRUE)
+knitr::kable(highlights_html)
+```
+

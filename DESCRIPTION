@@ -15,3 +15,15 @@ License: What license is it under?
 Encoding: UTF-8
 LazyData: true
 URL: https://lvaudor.github.io/wordthread/
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+RoxygenNote: 7.3.3
+Imports: 
+    ggplot2,
+    ggraph,
+    magrittr,
+    tidygraph
+Depends: 
+    R (>= 3.5)
