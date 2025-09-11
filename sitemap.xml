@@ -1,8 +1,18 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://lvaudor.github.io/wordthread/404.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/articles/index.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/articles/wordthread.html</loc></url>
 <url><loc>https://lvaudor.github.io/wordthread/authors.html</loc></url>
 <url><loc>https://lvaudor.github.io/wordthread/index.html</loc></url>
 <url><loc>https://lvaudor.github.io/wordthread/reference/hello.html</loc></url>
 <url><loc>https://lvaudor.github.io/wordthread/reference/index.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/pipe.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_cooc.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_graph.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_highlight_keywords.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_keywords.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_oc.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_plot_graph.html</loc></url>
+<url><loc>https://lvaudor.github.io/wordthread/reference/wot_text_summary.html</loc></url>
 </urlset>
 
